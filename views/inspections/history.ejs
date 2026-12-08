@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+  <title>Inspection History</title>
+</head>
+<body>
+  <main class="container">
+  <h1>Inspection History: <%= college.name %></h1>
+
+  <% if (inspections.length === 0) { %>
+    <p>No inspections recorded yet.</p>
+  <% } else { %>
+    <ul class="record-list">
+      <% inspections.forEach((inspection) => { %>
+        <li class="record-card">
+          <%= inspection.createdAt.toLocaleDateString() %> —
+          <%= inspection.score.percentage %>%
+          <a href="/inspections/<%= inspection._id %>">View report</a>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <a href="/colleges">Back to colleges</a>
+  </main>
+</body>
+</html>

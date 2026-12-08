@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+  <title>Inspection Report</title>
+</head>
+<body>
+  <main class="container">
+  <p class="eyebrow">Completed inspection</p>
+  <h1>Inspection Report</h1>
+
+  <p><strong>College:</strong> <%= inspection.collegeSnapshot.name %></p>
+  <p><strong>Address:</strong> <%= inspection.collegeSnapshot.address %></p>
+  <p><strong>Date:</strong> <%= inspection.createdAt.toLocaleDateString() %></p>
+
+  <div class="metric"><span>Inspection score</span><strong><%= inspection.score.percentage %>%</strong></div>
+  <p>
+    <%= inspection.score.yesCount %> Yes answers out of
+    <%= inspection.score.applicableCount %> applicable questions
+  </p>
+
+  <h2>AI-Assisted Summary</h2>
+
+  <% if (inspection.aiSummaryStatus === "approved") { %>
+    <div class="card summary"><%= inspection.aiSummary %></div>
+    <p><small>Reviewed and approved by the Inspector.</small></p>
+  <% } else { %>
+    <p>No summary approved yet.</p>
+  <% } %>
+  <% if (canGenerateSummary) { %>
+    <form action="/inspections/<%= inspection._id %>/ai-summary" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit">Generate AI Summary</button>
+    </form>
+  <% } %>
+
+  <p><a href="/inspections/<%= inspection._id %>/export.json">Download JSON report</a></p>
+  <p><a href="/inspections/<%= inspection._id %>/export.pdf">Download PDF report</a></p>
+
+  <h2>Checklist</h2>
+  <% inspection.answers.forEach((answer) => { %>
+    <section class="question-card">
+      <h3><%= answer.questionId %> — <%= answer.section %></h3>
+      <p><%= answer.questionText %></p>
+      <p><strong>Answer:</strong> <%= answer.response %></p>
+
+      <% if (answer.remark) { %>
+        <p><strong>Remark:</strong> <%= answer.remark %></p>
+      <% } %>
+    </section>
+  <% }); %>
+  
+  <a class="back" href="/colleges">Back to colleges</a>
+  </main>
+</body>
+</html>

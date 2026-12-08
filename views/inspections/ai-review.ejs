@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+  <title>Review AI Summary</title>
+</head>
+<body>
+  <main class="container">
+  <h1>Review AI Summary</h1>
+  <p>Check this draft against the inspection answers before saving it.</p>
+
+  <form class="form-card wide" action="/inspections/<%= inspection._id %>/ai-summary/approve"
+      method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="summary">Edit the summary if needed</label>
+  <br>
+
+  <textarea id="summary"
+            name="summary"
+            rows="15"
+            cols="80"
+            required><%= draft %></textarea>
+
+  <br>
+  <button type="submit">Approve and Save Summary</button>
+</form>
+
+  <a href="/inspections/<%= inspection._id %>">Back to report</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+  <title>Edit College</title>
+</head>
+<body>
+  <main class="container">
+  <h1>Edit College</h1>
+
+  <form class="form-card" action="/colleges/<%= college._id %>/edit" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="name">College name</label>
+    <input id="name" name="name" value="<%= college.name %>" required>
+
+    <label for="address">Address</label>
+    <input id="address" name="address" value="<%= college.address %>" required>
+
+    <button type="submit">Save Changes</button>
+  </form>
+
+  <a href="/colleges">Cancel</a>
+  </main>
+</body>
+</html>

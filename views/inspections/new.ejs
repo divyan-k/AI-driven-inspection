@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+  <title>New Inspection</title>
+</head>
+<body>
+  <main class="container">
+  <h1>New Inspection</h1>
+
+  <form class="form-card wide" action="/inspections" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="collegeId">College</label>
+    <select id="collegeId" name="collegeId" required>
+      <option value="">Select a college</option>
+      <% colleges.forEach((college) => { %>
+        <option value="<%= college._id %>"><%= college.name %></option>
+      <% }); %>
+    </select>
+
+    <% let currentSection = ""; %>
+    <% checklist.forEach((item) => { %>
+      <% if (item.section !== currentSection) { %>
+        <h2 class="section-title"><%= item.section %></h2>
+        <% currentSection = item.section; %>
+      <% } %>
+
+      <div class="question-card">
+        <p><strong><%= item.id %>:</strong> <%= item.question %></p>
+
+        <div class="question-fields">
+        <div><label for="answer_<%= item.id %>">Answer</label>
+        <select id="answer_<%= item.id %>"
+                name="answer_<%= item.id %>" required>
+          <option value="">Select an answer</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="na">Not applicable</option>
+        </select>
+
+        </div>
+        <div><label for="remark_<%= item.id %>">Remark</label>
+        <input id="remark_<%= item.id %>"
+               name="remark_<%= item.id %>"
+               type="text">
+        </div>
+        </div>
+      </div>
+    <% }); %>
+
+    <button type="submit">Submit Inspection</button>
+  </form>
+  </main>
+</body>
+</html>

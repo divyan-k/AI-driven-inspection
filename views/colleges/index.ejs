@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/site.css">
+  <title>Colleges</title>
+</head>
+<body>
+  <main class="container">
+<header class="topbar"><span class="brand">InspectIQ</span>
+<form class="inline-form" action="/logout" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button type="submit">Log out</button>
+</form>
+</header>
+  <p class="eyebrow">Institution management</p>
+  <h1>Colleges</h1>
+  <div class="actions">
+  <% if (isAdmin) { %>
+    <a class="button" href="/colleges/new">Add a college</a>
+    <a class="button secondary" href="/users/new">Add Inspector</a>
+  <% } else { %>
+    <a class="button" href="/inspections/new">New inspection</a>
+  <% } %>
+
+  </div>
+  <% if (colleges.length === 0) { %>
+    <p>No colleges added yet.</p>
+  <% } else { %>
+    <ul class="record-list">
+      <% colleges.forEach((college) => { %>
+        <li class="record-card">
+          <div class="record-top">
+            <div>
+              <div class="record-title"><%= college.name %></div>
+              <div class="record-meta"><%= college.address %></div>
+            </div>
+            <span class="badge <%= college.status === "archived" ? "archived" : "" %>"><%= college.status || "active" %></span>
+          </div>
+          <div class="row-actions">
+            <a href="/colleges/<%= college._id %>/inspections">Inspection history</a>
+            <% if (isAdmin) { %>
+              <a href="/colleges/<%= college._id %>/edit">Edit</a>
+              <% if (college.status === "archived") { %>
+                <form class="inline-form" action="/colleges/<%= college._id %>/restore" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="secondary" type="submit">Restore</button>
+                </form>
+              <% } else { %>
+                <form class="inline-form" action="/colleges/<%= college._id %>/archive" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="danger" type="submit">Archive</button>
+                </form>
+              <% } %>
+            <% } %>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+  </main>
+</body>
+</html>
